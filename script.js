@@ -1,0 +1,1 @@
+const apiKey = 'BMFXRQMZKJGJUJLF262Q7KY8V'
