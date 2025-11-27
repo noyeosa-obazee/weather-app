@@ -1,12 +1,11 @@
 const apiKey = 'BMFXRQMZKJGJUJLF262Q7KY8V';
-const targetLocation = document.querySelector('#location');
 const form = document.querySelector('form');
 const icon = document.querySelector('.icon');
 const info = document.querySelector('.info');
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-  getTemperatureAtLocation(targetLocation.value);
+  getTemperatureAtLocation(form.elements.location.value);
 });
 
 async function getTemperatureAtLocation(location) {
