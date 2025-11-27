@@ -20,3 +20,45 @@ body {
   letter-spacing: 0.03em;
   line-height: 1.5;
 }
+
+button,
+input {
+  font-family: inherit;
+  font-weight: inherit;
+  font-optical-sizing: inherit;
+  font-style: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  font-display: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.icon {
+  width: 10em;
+  height: 10em;
+}
+
+/* .info {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+} */
+
+.small {
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+.spinner {
+  width: 4em;
+  height: 4em;
+  vertical-align: middle;
+}
+
+.error-message {
+  color: red;
+  font-size: 0.85em;
+}
