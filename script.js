@@ -10,7 +10,6 @@ form.addEventListener('submit', (e) => {
 });
 
 async function getTemperatureAtLocation(location) {
-  info.textContent = '';
   showLoading();
   try {
     const response = await fetch(
@@ -31,6 +30,9 @@ async function getTemperatureAtLocation(location) {
 
 function displayInfo(data) {
   info.textContent = '';
+  const heading = document.createElement('h2');
+  heading.textContent = `Forecast for: ${form.elements.location.value}`;
+  info.appendChild(heading);
   const icon = document.createElement('img');
   icon.setAttribute(
     'src',
@@ -81,6 +83,7 @@ function displayInfo(data) {
 }
 
 function showLoading() {
+  info.textContent = '';
   const spinner = document.createElement('img');
   spinner.setAttribute('src', 'SVG/spinner.svg');
   spinner.classList.add('spinner');
