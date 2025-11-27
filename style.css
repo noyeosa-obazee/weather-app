@@ -41,8 +41,12 @@ button {
   height: 10em;
 }
 
+.info div {
+  font-size: 1.1em;
+}
+
 .small {
-  font-size: 0.85em;
+  font-size: 0.95em;
   font-weight: bold;
 }
 
@@ -54,5 +58,5 @@ button {
 
 .error-message {
   color: red;
-  font-size: 0.85em;
+  font-size: 0.9em;
 }
