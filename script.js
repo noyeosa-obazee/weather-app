@@ -1,9 +1,46 @@
 const apiKey = 'BMFXRQMZKJGJUJLF262Q7KY8V';
 const form = document.querySelector('form');
-const icon = document.querySelector('.icon');
-const info = document.querySelector('.info');
 const metricButton = document.querySelector('.change-metric-btn');
+
+let info;
+let modalOverlay;
 let metric = 'metric';
+
+function setupModal() {
+  modalOverlay = document.createElement('div');
+  modalOverlay.classList.add('modal-overlay');
+
+  const modalContent = document.createElement('div');
+  modalContent.classList.add('modal-content');
+
+  const closeBtn = document.createElement('button');
+  closeBtn.innerHTML = '&times;';
+  closeBtn.classList.add('close-btn');
+  closeBtn.onclick = closeModal;
+
+  info = document.createElement('div');
+  info.classList.add('modal-body');
+
+  modalContent.appendChild(closeBtn);
+  modalContent.appendChild(info);
+  modalOverlay.appendChild(modalContent);
+  document.body.appendChild(modalOverlay);
+
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+}
+
+setupModal();
+
+function openModal() {
+  modalOverlay.classList.add('active');
+}
+
+function closeModal() {
+  modalOverlay.classList.remove('active');
+}
+
 metricButton.addEventListener('click', (e) => {
   if (form.elements.location.value) {
     if (e.target.textContent.includes('farenheit')) {
@@ -28,11 +65,11 @@ metricButton.addEventListener('click', (e) => {
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-
   getTemperatureAtLocation(form.elements.location.value, metric);
 });
 
 async function getTemperatureAtLocation(location, metric) {
+  openModal();
   showLoading();
   try {
     const response = await fetch(
